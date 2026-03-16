@@ -25,325 +25,191 @@
   --nav-h: 64px;
   --tab-h: 68px;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; }
-
-/* ── APP SHELL ── */
-#app { display: flex; flex-direction: column; height: 100vh; max-width: 430px; margin: 0 auto; position: relative; background: var(--bg); }
-
-/* ── SCREENS ── */
-.screen { display: none; flex-direction: column; flex: 1; overflow: hidden; }
-.screen.active { display: flex; }
-
-/* ── SCROLL AREA ── */
-.scroll { flex: 1; overflow-y: auto; padding-bottom: calc(var(--tab-h) + 1rem); }
-.scroll::-webkit-scrollbar { display: none; }
-
-/* ── TOP BAR ── */
-.topbar {
-  height: var(--nav-h);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 1.25rem;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-  position: sticky; top: 0; z-index: 10;
-}
-.topbar-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; }
-.topbar-sub { font-size: 12px; color: var(--text2); margin-top: 1px; }
-.back-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border2); background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-
-/* ── BOTTOM TABS ── */
-#bottom-tabs {
-  height: var(--tab-h);
-  display: flex;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-  width: 100%; max-width: 430px;
-  z-index: 100;
-}
-.tab-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; border: none; background: transparent; color: var(--text3); transition: color 0.2s; padding: 0; }
-.tab-btn.active { color: var(--accent); }
-.tab-btn svg { width: 22px; height: 22px; }
-.tab-btn span { font-size: 10px; font-weight: 500; letter-spacing: 0.03em; }
-
-/* ── HOME SCREEN ── */
-.home-header { padding: 1.5rem 1.25rem 1rem; }
-.greeting { font-size: 13px; color: var(--text2); margin-bottom: 4px; }
-.home-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem; }
-.home-title span { color: var(--accent); }
-
-/* TODAY CARD */
-.today-card {
-  margin: 0 1.25rem 1.5rem;
-  background: linear-gradient(135deg, #2a2060 0%, #1a1a28 100%);
-  border: 1px solid rgba(124,106,247,0.3);
-  border-radius: 16px;
-  padding: 1.25rem;
-  position: relative;
-  overflow: hidden;
-}
-.today-card::before {
-  content: '';
-  position: absolute; top: -30px; right: -30px;
-  width: 120px; height: 120px;
-  background: radial-gradient(circle, rgba(124,106,247,0.25) 0%, transparent 70%);
-}
-.today-label { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-.today-day { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; margin-bottom: 4px; }
-.today-muscle { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 1rem; }
-.today-excount { display: flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255,255,255,0.8); }
-.today-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--accent); color: #fff;
-  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px;
-  padding: 10px 18px; border-radius: 8px; border: none; cursor: pointer;
-  margin-top: 12px; transition: opacity 0.2s;
-}
-.today-btn:hover { opacity: 0.88; }
-
-/* WEEK STRIP */
-.section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text2); padding: 0 1.25rem; margin-bottom: 10px; }
-.week-strip { display: flex; gap: 8px; padding: 0 1.25rem; overflow-x: auto; margin-bottom: 1.5rem; }
-.week-strip::-webkit-scrollbar { display: none; }
-.day-chip {
-  flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px;
-  padding: 10px 14px; border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  cursor: pointer; transition: all 0.2s;
-  min-width: 60px;
-}
-.day-chip:hover { border-color: var(--accent); }
-.day-chip.today { border-color: var(--accent); background: var(--accent-soft); }
-.day-chip.rest { opacity: 0.4; cursor: default; }
-.day-chip-name { font-size: 11px; font-weight: 600; color: var(--text2); letter-spacing: 0.06em; }
-.day-chip.today .day-chip-name { color: var(--accent); }
-.day-chip-dot { width: 6px; height: 6px; border-radius: 50%; }
-
-/* STATS ROW */
-.stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 0 1.25rem; margin-bottom: 1.5rem; }
-.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 12px; text-align: center; }
-.stat-val { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; color: var(--text); }
-.stat-lbl { font-size: 11px; color: var(--text2); margin-top: 2px; }
-
-/* ── DAY SCREEN ── */
-.day-hero { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1.25rem; }
-.day-hero-muscle { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-.day-hero-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
-.ex-list { display: flex; flex-direction: column; gap: 0; }
-.ex-row {
-  display: flex; align-items: center; gap: 12px;
-  padding: 14px 1.25rem;
-  border-bottom: 1px solid var(--border);
-  cursor: pointer;
-  transition: background 0.15s;
-  background: var(--bg);
-}
-.ex-row:hover { background: var(--surface); }
-.ex-row:active { background: var(--surface2); }
-.ex-thumb {
-  width: 56px; height: 56px; border-radius: 10px;
-  background: var(--surface2);
-  overflow: hidden; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-}
-.ex-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.ex-thumb-icon { font-size: 24px; }
-.ex-info { flex: 1; min-width: 0; }
-.ex-name { font-weight: 600; font-size: 14px; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ex-meta { font-size: 12px; color: var(--text2); }
-.ex-tag-pill { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 4px; display: inline-block; }
-.ex-chevron { color: var(--text3); flex-shrink: 0; }
-.ex-row.done .ex-name { text-decoration: line-through; color: var(--text2); }
-.ex-row.done .ex-thumb { opacity: 0.4; }
-
-/* PROGRESS BAR */
-.day-progress { padding: 12px 1.25rem; background: var(--surface); border-bottom: 1px solid var(--border); }
-.progress-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 6px; }
-.progress-bar { height: 4px; background: var(--surface3); border-radius: 2px; }
-.progress-fill { height: 100%; background: var(--green); border-radius: 2px; transition: width 0.4s ease; }
-
-/* ── EXERCISE DETAIL SCREEN ── */
-.ex-image-wrap {
-  background: var(--surface);
-  aspect-ratio: 4/3;
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden; flex-shrink: 0;
-  position: relative;
-}
-.ex-image-wrap img { width: 100%; height: 100%; object-fit: contain; background: var(--surface); }
-.ex-image-wrap .big-icon { font-size: 80px; opacity: 0.4; }
-.ex-detail-body { padding: 1.25rem; }
-.ex-detail-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
-.ex-detail-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; margin-bottom: 12px; line-height: 1.1; }
-.ex-detail-desc { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 1.5rem; }
-.detail-section { margin-bottom: 1.5rem; }
-.detail-section-title { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text2); margin-bottom: 10px; }
-.steps-list { display: flex; flex-direction: column; gap: 8px; }
-.step-item { display: flex; gap: 10px; align-items: flex-start; }
-.step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-.step-txt { font-size: 14px; color: var(--text2); line-height: 1.5; }
-
-/* TRACKER IN DETAIL */
-.tracker-section { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; margin-bottom: 1.5rem; }
-.tracker-sets { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-.set-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
-.set-row.done-set { border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.04); }
-.set-num { font-size: 12px; font-weight: 600; color: var(--text2); width: 50px; }
-.set-input-wrap { flex: 1; display: flex; align-items: center; gap: 6px; }
-.set-input { width: 56px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 6px; color: var(--text); font-weight: 700; font-size: 16px; font-family: 'Syne', sans-serif; text-align: center; padding: 6px 4px; outline: none; }
-.set-unit { font-size: 12px; color: var(--text2); }
-.set-check { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--border2); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; color: transparent; }
-.set-check.checked { background: var(--green); border-color: var(--green); color: #fff; }
-.add-set-btn { width: 100%; padding: 10px; border: 1px dashed var(--border2); border-radius: 8px; background: transparent; color: var(--text2); font-size: 13px; cursor: pointer; transition: all 0.2s; }
-.add-set-btn:hover { border-color: var(--accent); color: var(--accent); }
-.mark-done-btn { width: 100%; padding: 13px; border-radius: 10px; border: none; background: var(--green); color: #0f1a14; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; transition: opacity 0.2s; }
-.mark-done-btn:hover { opacity: 0.88; }
-.mark-done-btn.undone { background: var(--surface3); color: var(--text2); }
-
-/* ── HISTORY SCREEN ── */
-.hist-section { padding: 1.25rem; }
-.hist-empty { text-align: center; padding: 3rem 1.25rem; color: var(--text2); font-size: 14px; line-height: 1.7; }
-.hist-day-group { margin-bottom: 1.5rem; }
-.hist-date-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text2); margin-bottom: 8px; }
-.hist-item {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  padding: 14px; margin-bottom: 8px;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.hist-name { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
-.hist-detail { font-size: 12px; color: var(--text2); }
-.hist-reps { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; text-align: right; }
-.hist-reps-lbl { font-size: 11px; color: var(--text2); text-align: right; }
-
-/* ── ANIMATIONS ── */
-@keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.screen.active { animation: fadeIn 0.2s ease; }
-.slide-in { animation: slideIn 0.22s ease; }
-
-/* ── LOADING ── */
-.loading-wrap { display: flex; align-items: center; justify-content: center; padding: 2rem; gap: 8px; color: var(--text2); font-size: 13px; }
-.spinner { width: 16px; height: 16px; border: 2px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* REST DAY */
-.rest-banner { margin: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; text-align: center; }
-.rest-icon { font-size: 48px; margin-bottom: 12px; }
-.rest-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; margin-bottom: 6px; }
-.rest-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
-
-/* CLOUD BADGE */
-.cloud-row { display: flex; align-items: center; gap: 6px; padding: 8px 1.25rem; background: var(--surface); border-bottom: 1px solid var(--border); }
-.cdot { width: 6px; height: 6px; border-radius: 50%; }
-.cdot.ok { background: var(--green); }
-.cdot.busy { background: var(--orange); animation: blink 1s infinite; }
-.cdot.err { background: var(--red); }
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
-.cloud-txt { font-size: 11px; color: var(--text2); }
-
-/* Desktop expansion */
-@media(min-width:431px) {
-  #app { border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
-  #bottom-tabs { border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
-}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;}
+#app{display:flex;flex-direction:column;height:100vh;max-width:430px;margin:0 auto;position:relative;background:var(--bg);}
+.screen{display:none;flex-direction:column;flex:1;overflow:hidden;}
+.screen.active{display:flex;}
+.scroll{flex:1;overflow-y:auto;padding-bottom:calc(var(--tab-h) + 1rem);}
+.scroll::-webkit-scrollbar{display:none;}
+.topbar{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 1.25rem;background:var(--bg);border-bottom:1px solid var(--border);flex-shrink:0;}
+.topbar-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;}
+.topbar-sub{font-size:12px;color:var(--text2);margin-top:1px;}
+.back-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border2);background:transparent;color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+#bottom-tabs{height:var(--tab-h);display:flex;background:var(--surface);border-top:1px solid var(--border);position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:100;}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;border:none;background:transparent;color:var(--text3);transition:color 0.2s;padding:0;}
+.tab-btn.active{color:var(--accent);}
+.tab-btn svg{width:22px;height:22px;}
+.tab-btn span{font-size:10px;font-weight:500;letter-spacing:0.03em;}
+.home-header{padding:1.5rem 1.25rem 1rem;}
+.greeting{font-size:13px;color:var(--text2);margin-bottom:4px;}
+.home-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;}
+.home-title span{color:var(--accent);}
+.today-card{margin:0 1.25rem 1.5rem;background:linear-gradient(135deg,#2a2060 0%,#1a1a28 100%);border:1px solid rgba(124,106,247,0.3);border-radius:16px;padding:1.25rem;position:relative;overflow:hidden;cursor:pointer;}
+.today-card::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(124,106,247,0.25) 0%,transparent 70%);}
+.today-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+.today-day{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;margin-bottom:4px;}
+.today-muscle{font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:1rem;}
+.today-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;margin-top:12px;transition:opacity 0.2s;}
+.today-btn:hover{opacity:0.88;}
+.section-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);padding:0 1.25rem;margin-bottom:10px;}
+.week-strip{display:flex;gap:8px;padding:0 1.25rem;overflow-x:auto;margin-bottom:1.5rem;}
+.week-strip::-webkit-scrollbar{display:none;}
+.day-chip{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:all 0.2s;min-width:60px;}
+.day-chip:hover{border-color:var(--accent);}
+.day-chip.today{border-color:var(--accent);background:var(--accent-soft);}
+.day-chip.rest{opacity:0.4;cursor:default;}
+.day-chip-name{font-size:11px;font-weight:600;color:var(--text2);letter-spacing:0.06em;}
+.day-chip.today .day-chip-name{color:var(--accent);}
+.day-chip-dot{width:6px;height:6px;border-radius:50%;}
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 1.25rem;margin-bottom:1.5rem;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 12px;text-align:center;}
+.stat-val{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--text);}
+.stat-lbl{font-size:11px;color:var(--text2);margin-top:2px;}
+.day-hero{background:var(--surface);border-bottom:1px solid var(--border);padding:1.25rem;}
+.day-hero-muscle{font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
+.day-hero-desc{font-size:13px;color:var(--text2);line-height:1.5;}
+.ex-list{display:flex;flex-direction:column;}
+.ex-row{display:flex;align-items:center;gap:12px;padding:14px 1.25rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s;background:var(--bg);}
+.ex-row:hover{background:var(--surface);}
+.ex-thumb{width:56px;height:56px;border-radius:10px;background:var(--surface2);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.ex-thumb img{width:100%;height:100%;object-fit:cover;}
+.ex-thumb-icon{font-size:24px;}
+.ex-info{flex:1;min-width:0;}
+.ex-name{font-weight:600;font-size:14px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ex-meta{font-size:12px;color:var(--text2);}
+.ex-tag-pill{font-size:10px;font-weight:600;letter-spacing:0.08em;padding:2px 7px;border-radius:4px;display:inline-block;white-space:nowrap;}
+.ex-chevron{color:var(--text3);flex-shrink:0;}
+.ex-row.done .ex-name{text-decoration:line-through;color:var(--text2);}
+.ex-row.done .ex-thumb{opacity:0.4;}
+.day-progress{padding:12px 1.25rem;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px;}
+.progress-bar{height:4px;background:var(--surface3);border-radius:2px;}
+.progress-fill{height:100%;background:var(--green);border-radius:2px;transition:width 0.4s ease;}
+.ex-image-wrap{background:var(--surface);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;}
+.ex-image-wrap img{width:100%;height:100%;object-fit:contain;}
+.big-icon{font-size:80px;opacity:0.4;}
+.ex-detail-body{padding:1.25rem;}
+.ex-detail-tag{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;}
+.ex-detail-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:12px;line-height:1.1;}
+.ex-detail-desc{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:1.5rem;}
+.detail-section{margin-bottom:1.5rem;}
+.detail-section-title{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);margin-bottom:10px;}
+.steps-list{display:flex;flex-direction:column;gap:8px;}
+.step-item{display:flex;gap:10px;align-items:flex-start;}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.step-txt{font-size:14px;color:var(--text2);line-height:1.5;}
+.tracker-section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem;margin-bottom:1.5rem;}
+.tracker-sets{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+.set-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;}
+.set-row.done-set{border-color:rgba(52,211,153,0.3);background:rgba(52,211,153,0.04);}
+.set-num-lbl{font-size:12px;font-weight:600;color:var(--text2);width:50px;}
+.set-input-wrap{flex:1;display:flex;align-items:center;gap:6px;}
+.set-input{width:56px;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-weight:700;font-size:16px;font-family:'Syne',sans-serif;text-align:center;padding:6px 4px;outline:none;}
+.set-unit{font-size:12px;color:var(--text2);}
+.set-check{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border2);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;color:transparent;}
+.set-check.checked{background:var(--green);border-color:var(--green);color:#fff;}
+.add-set-btn{width:100%;padding:10px;border:1px dashed var(--border2);border-radius:8px;background:transparent;color:var(--text2);font-size:13px;cursor:pointer;transition:all 0.2s;}
+.add-set-btn:hover{border-color:var(--accent);color:var(--accent);}
+.mark-done-btn{width:100%;padding:13px;border-radius:10px;border:none;background:var(--green);color:#0f1a14;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:opacity 0.2s;}
+.mark-done-btn.undone{background:var(--surface3);color:var(--text2);}
+.save-session-btn{margin:0 1.25rem 1.5rem;width:calc(100% - 2.5rem);padding:14px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity 0.2s;}
+.save-session-btn:hover{opacity:0.88;}
+.save-session-btn:disabled{opacity:0.5;cursor:not-allowed;}
+.save-session-btn.saved{background:#1a3a28;color:var(--green);border:1px solid rgba(52,211,153,0.3);}
+.hist-section{padding:1.25rem;}
+.hist-empty{text-align:center;padding:3rem 1.25rem;color:var(--text2);font-size:14px;line-height:1.7;}
+.hist-day-group{margin-bottom:1.5rem;}
+.hist-date-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);margin-bottom:8px;}
+.hist-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+.hist-name{font-weight:600;font-size:14px;margin-bottom:3px;}
+.hist-detail{font-size:12px;color:var(--text2);}
+.hist-reps{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;text-align:right;}
+.hist-reps-lbl{font-size:11px;color:var(--text2);text-align:right;}
+.cloud-status{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2);}
+.cdot{width:6px;height:6px;border-radius:50%;background:var(--text3);}
+.cdot.ok{background:var(--green);}
+.cdot.busy{background:var(--orange);animation:blink 1s infinite;}
+.cdot.err{background:var(--red);}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.loading-wrap{display:flex;align-items:center;justify-content:center;padding:3rem;gap:8px;color:var(--text2);font-size:13px;}
+.spinner{width:16px;height:16px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin 0.7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.screen.active{animation:fadeIn 0.18s ease;}
+@media(min-width:431px){#app,#bottom-tabs{border-left:1px solid var(--border);border-right:1px solid var(--border);}}
 </style>
 </head>
 <body>
 <div id="app">
 
-  <!-- ═══════════════ SCREEN: HOME ═══════════════ -->
+  <!-- HOME -->
   <div class="screen active" id="screen-home">
     <div class="scroll">
       <div class="home-header">
-        <div class="greeting">Bom dia 👋</div>
+        <div class="greeting" id="greeting">Olá 👋</div>
         <div class="home-title">Seu <span>treino</span> de hoje</div>
       </div>
-
-      <!-- TODAY CARD -->
       <div class="today-card" id="today-card" onclick="openDayFromHome()">
         <div class="today-label">Hoje</div>
         <div class="today-day" id="today-day-name">—</div>
         <div class="today-muscle" id="today-muscle">—</div>
-        <div class="today-excount" id="today-excount">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/><path d="M7 4v3.5l2 1.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg>
-          4 exercícios
-        </div>
-        <button class="today-btn" onclick="event.stopPropagation();openDayFromHome()">
+        <button class="today-btn" id="today-btn" onclick="event.stopPropagation();openDayFromHome()">
           Começar treino
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
-
-      <!-- WEEK STRIP -->
       <div class="section-label">Esta semana</div>
       <div class="week-strip" id="week-strip"></div>
-
-      <!-- STATS -->
-      <div class="section-label">Meu progresso</div>
+      <div class="section-label">Progresso</div>
       <div class="stats-row">
-        <div class="stat-card"><div class="stat-val" id="stat-sessions">0</div><div class="stat-lbl">Sessões</div></div>
-        <div class="stat-card"><div class="stat-val" id="stat-streak">0</div><div class="stat-lbl">Sequência</div></div>
-        <div class="stat-card"><div class="stat-val" id="stat-reps">0</div><div class="stat-lbl">Reps totais</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-sessions">—</div><div class="stat-lbl">Sessões</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-streak">—</div><div class="stat-lbl">Sequência</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-reps">—</div><div class="stat-lbl">Reps totais</div></div>
       </div>
     </div>
   </div>
 
-  <!-- ═══════════════ SCREEN: DAY ═══════════════ -->
+  <!-- DAY -->
   <div class="screen" id="screen-day">
     <div class="topbar">
-      <button class="back-btn" onclick="goBack()">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div style="text-align:center">
-        <div class="topbar-title" id="day-screen-title">—</div>
-        <div class="topbar-sub" id="day-screen-sub">—</div>
-      </div>
+      <button class="back-btn" onclick="goBack()"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div style="text-align:center"><div class="topbar-title" id="day-title">—</div><div class="topbar-sub" id="day-sub">—</div></div>
       <div style="width:36px"></div>
     </div>
-
-    <div class="day-progress" id="day-progress-wrap">
-      <div class="progress-top"><span>Progresso</span><span id="day-progress-label">0 / 4</span></div>
-      <div class="progress-bar"><div class="progress-fill" id="day-progress-fill" style="width:0%"></div></div>
+    <div class="day-progress">
+      <div class="progress-top"><span>Progresso do dia</span><span id="day-prog-label">0 / 4</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="day-prog-fill" style="width:0%"></div></div>
     </div>
-
     <div class="scroll">
-      <div class="day-hero">
-        <div class="day-hero-muscle" id="day-hero-muscle"></div>
-        <div class="day-hero-desc" id="day-hero-desc"></div>
-      </div>
+      <div class="day-hero"><div class="day-hero-muscle" id="day-muscle"></div><div class="day-hero-desc" id="day-desc"></div></div>
       <div class="ex-list" id="ex-list"></div>
+      <div style="padding:1.25rem 1.25rem 0">
+        <button class="save-session-btn" id="save-session-btn" onclick="saveSession()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8v5a1 1 0 01-1 1H4a1 1 0 01-1-1V8M8 1v8M5 4l3-3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Salvar sessão
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- ═══════════════ SCREEN: EXERCISE DETAIL ═══════════════ -->
+  <!-- EXERCISE -->
   <div class="screen" id="screen-exercise">
     <div class="topbar">
-      <button class="back-btn" onclick="goBack()">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div style="text-align:center">
-        <div class="topbar-title" id="ex-screen-title">Exercício</div>
-      </div>
+      <button class="back-btn" onclick="goBack()"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="topbar-title" id="ex-title">Exercício</div>
       <div style="width:36px"></div>
     </div>
     <div class="scroll">
-      <div class="ex-image-wrap" id="ex-image-wrap">
-        <div class="big-icon" id="ex-big-icon"></div>
-      </div>
+      <div class="ex-image-wrap" id="ex-img-wrap"><div class="big-icon" id="ex-big-icon"></div></div>
       <div class="ex-detail-body">
-        <div class="ex-detail-tag" id="ex-detail-tag"></div>
-        <div class="ex-detail-name" id="ex-detail-name"></div>
-        <div class="ex-detail-desc" id="ex-detail-desc"></div>
-
+        <div class="ex-detail-tag" id="ex-dtag"></div>
+        <div class="ex-detail-name" id="ex-dname"></div>
+        <div class="ex-detail-desc" id="ex-ddesc"></div>
         <div class="detail-section">
           <div class="detail-section-title">Como fazer</div>
           <div class="steps-list" id="ex-steps"></div>
         </div>
-
         <div class="detail-section">
           <div class="detail-section-title">Registrar séries</div>
           <div class="tracker-section">
@@ -351,37 +217,27 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
             <button class="add-set-btn" onclick="addSet()">+ Adicionar série</button>
           </div>
         </div>
-
         <button class="mark-done-btn" id="mark-done-btn" onclick="toggleExDone()">Marcar como feito ✓</button>
       </div>
     </div>
   </div>
 
-  <!-- ═══════════════ SCREEN: PROGRAM ═══════════════ -->
+  <!-- PROGRAM -->
   <div class="screen" id="screen-program">
-    <div class="topbar">
-      <div><div class="topbar-title">Programa</div><div class="topbar-sub">5 dias · peso corporal</div></div>
-    </div>
+    <div class="topbar"><div><div class="topbar-title">Programa</div><div class="topbar-sub">5 dias · peso corporal</div></div></div>
     <div class="scroll" id="program-scroll"></div>
   </div>
 
-  <!-- ═══════════════ SCREEN: HISTORY ═══════════════ -->
+  <!-- HISTORY -->
   <div class="screen" id="screen-history">
     <div class="topbar">
       <div><div class="topbar-title">Histórico</div></div>
-      <div class="cloud-row" style="background:transparent;border:none;padding:0">
-        <div class="cdot" id="cdot"></div>
-        <span class="cloud-txt" id="ctxt">—</span>
-      </div>
+      <div class="cloud-status"><div class="cdot" id="cdot"></div><span id="ctxt">—</span></div>
     </div>
-    <div class="scroll">
-      <div class="hist-section" id="hist-section">
-        <div class="loading-wrap"><div class="spinner"></div>Carregando...</div>
-      </div>
-    </div>
+    <div class="scroll"><div class="hist-section" id="hist-section"><div class="loading-wrap"><div class="spinner"></div>Carregando...</div></div></div>
   </div>
 
-  <!-- ═══════════════ BOTTOM TABS ═══════════════ -->
+  <!-- BOTTOM TABS -->
   <div id="bottom-tabs">
     <button class="tab-btn active" id="tab-home" onclick="navigateTo('home')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -396,526 +252,425 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(-
       <span>Histórico</span>
     </button>
   </div>
+</div>
 
-</div><!-- #app -->
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// ══════════════════════════════════════════════
-// DATA
-// ══════════════════════════════════════════════
+// ── SUPABASE ──────────────────────────────────────────────────
+const SUPA_URL = 'https://qnzwlcqphvnulabkgdor.supabase.co';
+const SUPA_KEY = 'sb_publishable_3f43tjsORm59Kj9log7mPA_stCJbazM';
+const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
+
+// user_id persistente por dispositivo
+function getUserId() {
+  let id = localStorage.getItem('calbody_uid');
+  if(!id) { id = 'u_' + Math.random().toString(36).slice(2,11); localStorage.setItem('calbody_uid', id); }
+  return id;
+}
+const USER_ID = getUserId();
+
+// ── PROGRAM DATA ──────────────────────────────────────────────
 const PROGRAM = [
   { id:0, day:'SEG', full:'Segunda-feira', muscle:'Peito & Tríceps', color:'#7c6af7',
-    desc:'Trabalha o empurrão horizontal. Peito, ombros frontais e tríceps em quatro variações.',
+    desc:'Trabalha o empurrão horizontal. Peito, ombros frontais e tríceps.',
     exercises:[
-      { id:'pushup-std', name:'Flexão Padrão', tag:'Peito', tc:'#7c6af7', sets:3, reps:10, icon:'💪',
-        wgerId: 22,
+      { id:'pushup-std', name:'Flexão Padrão', tag:'Peito', tc:'#7c6af7', sets:3, reps:10, icon:'💪', img:'https://wger.de/media/exercise-images/22/Push-up-1.png',
         desc:'O exercício base da calistenia. Trabalha peito, ombros e tríceps ao mesmo tempo.',
-        steps:['Mãos no chão na largura dos ombros, braços estendidos','Mantenha o corpo reto da cabeça ao calcanhar','Desça controladamente até o peito quase tocar o chão','Empurre o chão e suba completamente, expirando','Não deixe o quadril subir nem cair'] },
-      { id:'pushup-diamond', name:'Flexão Diamante', tag:'Tríceps', tc:'#fb923c', sets:3, reps:8, icon:'🔷',
-        wgerId: null,
+        steps:['Mãos no chão na largura dos ombros, braços estendidos','Mantenha o corpo reto da cabeça ao calcanhar','Desça controladamente até o peito quase tocar o chão','Empurre o chão e suba completamente expirando','Não deixe o quadril subir nem cair'] },
+      { id:'pushup-diamond', name:'Flexão Diamante', tag:'Tríceps', tc:'#fb923c', sets:3, reps:8, icon:'🔷', img:null,
         desc:'Mãos formando um triângulo. Isola o tríceps e a parte interna do peito.',
-        steps:['Junte as mãos formando um triângulo com indicadores e polegares','Posicione sob o centro do seu peito','Cotovelos fechados junto ao corpo durante todo o movimento','Desça lentamente até quase tocar o chão','Suba com força exalando o ar'] },
-      { id:'pushup-elevated', name:'Flexão Inclinada', tag:'Peito inferior', tc:'#7c6af7', sets:3, reps:10, icon:'📐',
-        wgerId: null,
-        desc:'Mãos em sofá ou degrau, corpo inclinado. Ativa a parte inferior e frontal do peito.',
-        steps:['Apoie as mãos em uma superfície firme e elevada (30–50cm)','Corpo em linha reta, glúteo e abdômen contraídos','Cotovelos a cerca de 45° do tronco','Desça o peito até a superfície','Empurre e suba completamente'] },
-      { id:'pushup-decline', name:'Flexão Declinada', tag:'Peito superior', tc:'#a78bfa', sets:3, reps:8, icon:'⬆️',
-        wgerId: null,
-        desc:'Pés elevados, mãos no chão. Trabalha a parte superior do peito e deltoides anteriores.',
-        steps:['Coloque os pés em uma superfície estável (sofá, degrau)','Mãos no chão na largura dos ombros','Todo o corpo deve estar em linha reta','Desça o rosto em direção ao chão','Quanto mais alto os pés, maior a ativação da parte superior'] },
+        steps:['Junte as mãos formando um triângulo com indicadores e polegares','Posicione sob o centro do seu peito','Cotovelos fechados junto ao corpo','Desça lentamente até quase tocar o chão','Suba com força exalando o ar'] },
+      { id:'pushup-elevated', name:'Flexão Inclinada', tag:'Peito inferior', tc:'#7c6af7', sets:3, reps:10, icon:'📐', img:null,
+        desc:'Mãos em sofá ou degrau. Ativa a parte inferior e frontal do peito.',
+        steps:['Apoie as mãos em superfície firme elevada (30–50cm)','Corpo em linha reta, glúteo e abdômen contraídos','Cotovelos a 45° do tronco','Desça o peito até a superfície','Empurre e suba completamente'] },
+      { id:'pushup-decline', name:'Flexão Declinada', tag:'Peito superior', tc:'#a78bfa', sets:3, reps:8, icon:'⬆️', img:null,
+        desc:'Pés elevados, mãos no chão. Trabalha a parte superior do peito.',
+        steps:['Coloque os pés em superfície estável (sofá ou degrau)','Mãos no chão na largura dos ombros','Todo o corpo em linha reta','Desça o rosto em direção ao chão','Quanto mais alto os pés, mais ativa a parte superior'] },
     ]
   },
   { id:1, day:'TER', full:'Terça-feira', muscle:'Costas & Bíceps', color:'#34d399',
     desc:'Foco na cadeia posterior. Extensores da coluna, romboides e bíceps.',
     exercises:[
-      { id:'superman', name:'Superman', tag:'Lombar', tc:'#34d399', sets:3, reps:12, icon:'🦸',
-        wgerId: 58,
-        desc:'Deitado de bruços, eleve braços e pernas simultaneamente. Fortalece toda a cadeia posterior.',
-        steps:['Deite de bruços, braços estendidos à frente, pernas juntas','Contraia a lombar e o glúteo','Eleve braços, peito e pernas ao mesmo tempo','Segure a contração por 2 segundos no topo','Desça lentamente sem encostar e repita'] },
-      { id:'back-extension', name:'Extensão de Costas', tag:'Lombar', tc:'#34d399', sets:3, reps:15, icon:'🏋️',
-        wgerId: 60,
-        desc:'Deitado de bruços, mãos atrás da cabeça. Eleva o tronco usando exclusivamente os músculos das costas.',
-        steps:['Deite de bruços, mãos atrás da cabeça ou orelhas','Pés e pernas fixos no chão (peça ajuda ou encaixe sob algo firme)','Eleve apenas o tronco usando os músculos das costas','Não use o pescoço ou impulso','Segure 1s no topo e desça com controle'] },
-      { id:'bicep-wall', name:'Isometria de Bíceps', tag:'Bíceps', tc:'#fb923c', sets:3, reps:10, icon:'💪',
-        wgerId: null,
-        desc:'Pressione a palma para cima contra uma parede. Contração isométrica máxima do bíceps sem nenhum objeto.',
-        steps:['Fique de pé a cerca de 30cm de uma parede ou mesa','Dobre o cotovelo a 90°, palma voltada para cima','Pressione com força total contra a superfície por 8-10 segundos','Sinta a contração máxima no bíceps','Descanse 2s e repita; alterne os braços'] },
-      { id:'glute-bridge', name:'Ponte com Escápulas', tag:'Dorsal', tc:'#34d399', sets:3, reps:12, icon:'🌉',
-        wgerId: null,
-        desc:'Deitado de costas em ponte, contraia as escápulas. Ativa dorsais, romboides e lombar.',
-        steps:['Deite de costas, joelhos dobrados, pés no chão','Suba o quadril em ponte e mantenha','Com os braços no chão, comprima as escápulas uma contra a outra','Segure a contração por 2 segundos sentindo as costas trabalhar','Baixe o quadril e repita'] },
+      { id:'superman', name:'Superman', tag:'Lombar', tc:'#34d399', sets:3, reps:12, icon:'🦸', img:'https://wger.de/media/exercise-images/58/Superman-1.png',
+        desc:'Deitado de bruços, eleve braços e pernas. Fortalece toda a cadeia posterior.',
+        steps:['Deite de bruços, braços estendidos à frente','Contraia lombar e glúteo','Eleve braços, peito e pernas ao mesmo tempo','Segure 2 segundos no topo','Desça lentamente sem encostar e repita'] },
+      { id:'back-ext', name:'Extensão de Costas', tag:'Lombar', tc:'#34d399', sets:3, reps:15, icon:'🏋️', img:'https://wger.de/media/exercise-images/60/Back-Extension-1.png',
+        desc:'Deitado de bruços, mãos atrás da cabeça. Eleva o tronco pelas costas.',
+        steps:['Deite de bruços, mãos atrás da cabeça','Pés fixos no chão','Eleve o tronco usando os músculos das costas','Não use impulso do pescoço','Segure 1s no topo e desça controlado'] },
+      { id:'bicep-wall', name:'Isometria de Bíceps', tag:'Bíceps', tc:'#fb923c', sets:3, reps:10, icon:'💪', img:null,
+        desc:'Pressione a palma para cima contra uma parede. Contração isométrica máxima do bíceps.',
+        steps:['Fique de pé a 30cm de uma parede','Cotovelo a 90°, palma voltada para cima','Pressione com força por 8-10 segundos','Sinta a contração no bíceps','Alterne os braços'] },
+      { id:'bridge-scap', name:'Ponte com Escápulas', tag:'Dorsal', tc:'#34d399', sets:3, reps:12, icon:'🌉', img:null,
+        desc:'Em ponte, contraia as escápulas. Ativa dorsais e romboides.',
+        steps:['Deite de costas, joelhos dobrados, pés no chão','Suba o quadril em ponte','Comprima as escápulas uma contra a outra','Segure 2 segundos sentindo as costas','Baixe e repita'] },
     ]
   },
   { id:2, day:'QUA', full:'Quarta-feira', muscle:'Pernas & Glúteos', color:'#fb923c',
-    desc:'Membros inferiores completos. Quadríceps, glúteos, isquiotibiais e estabilizadores.',
+    desc:'Membros inferiores completos. Quadríceps, glúteos e isquiotibiais.',
     exercises:[
-      { id:'squat', name:'Agachamento Livre', tag:'Pernas', tc:'#fb923c', sets:4, reps:15, icon:'🦵',
-        wgerId: 152,
-        desc:'A base de qualquer treino de membros inferiores. Ativa quadríceps, glúteos e isquiotibiais.',
-        steps:['Pés na largura dos ombros, pontas levemente para fora','Braços à frente para contrabalancear','Desça como se fosse sentar em uma cadeira atrás de você','Joelhos acompanham a direção dos dedos dos pés','Desça até as coxas ficarem paralelas ao chão e suba'] },
-      { id:'lunge', name:'Avanço (Afundo)', tag:'Glúteos', tc:'#fbbf24', sets:3, reps:10, icon:'🚶',
-        wgerId: 154,
-        desc:'Um passo largo à frente, joelho traseiro desce em direção ao chão. Isola cada perna individualmente.',
-        steps:['De pé com postura ereta, pés juntos','Dê um passo largo à frente com uma perna','Desça o joelho traseiro em direção ao chão, sem encostar','Joelho dianteiro deve ficar acima do tornozelo','Empurre com o calcanhar dianteiro e retorne; alterne as pernas'] },
-      { id:'sumo-squat', name:'Agachamento Sumô', tag:'Adutores', tc:'#fb923c', sets:3, reps:15, icon:'🤼',
-        wgerId: null,
-        desc:'Pés bem abertos, pontas para fora. Enfatiza adutores, parte interna da coxa e glúteos.',
-        steps:['Pés duas vezes a largura dos ombros','Pontas dos pés apontando para fora em 45°','Agache mantendo o tronco ereto e quadril baixo','Joelhos apontam na mesma direção das pontas dos pés','Suba pressionando o chão e contraindo o glúteo'] },
-      { id:'hip-thrust', name:'Elevação de Quadril', tag:'Glúteos', tc:'#fbbf24', sets:4, reps:20, icon:'🍑',
-        wgerId: null,
-        desc:'Deitado de costas, eleve e contraia o glúteo ao máximo. Ativação glútea máxima sem equipamento.',
-        steps:['Deite de costas, joelhos dobrados, pés apoiados no chão','Braços ao lado do corpo para estabilidade','Contraia o glúteo e eleve o quadril até o corpo ficar em linha reta','Segure 2 segundos no topo, glúteo totalmente contraído','Desça sem encostar o quadril no chão e repita'] },
+      { id:'squat', name:'Agachamento Livre', tag:'Pernas', tc:'#fb923c', sets:4, reps:15, icon:'🦵', img:'https://wger.de/media/exercise-images/152/Squats-1.png',
+        desc:'A base do treino de pernas. Ativa quadríceps, glúteos e isquiotibiais.',
+        steps:['Pés na largura dos ombros, pontas levemente para fora','Braços à frente para equilíbrio','Desça como se fosse sentar em uma cadeira','Joelhos acompanham os dedos dos pés','Desça até coxas paralelas e suba'] },
+      { id:'lunge', name:'Avanço (Afundo)', tag:'Glúteos', tc:'#fbbf24', sets:3, reps:10, icon:'🚶', img:'https://wger.de/media/exercise-images/154/Lunge-1.png',
+        desc:'Passo largo à frente, joelho traseiro desce. Isola cada perna.',
+        steps:['De pé com postura ereta','Dê um passo largo à frente','Desça o joelho traseiro sem encostar','Joelho dianteiro sobre o tornozelo','Empurre com o calcanhar e alterne'] },
+      { id:'sumo-squat', name:'Agachamento Sumô', tag:'Adutores', tc:'#fb923c', sets:3, reps:15, icon:'🤼', img:null,
+        desc:'Pés bem abertos. Enfatiza adutores, parte interna da coxa e glúteos.',
+        steps:['Pés duas vezes a largura dos ombros','Pontas dos pés para fora 45°','Agache mantendo tronco ereto','Joelhos na direção das pontas dos pés','Suba contraindo o glúteo'] },
+      { id:'hip-thrust', name:'Elevação de Quadril', tag:'Glúteos', tc:'#fbbf24', sets:4, reps:20, icon:'🍑', img:null,
+        desc:'Deitado, eleve e contraia o glúteo ao máximo.',
+        steps:['Deite de costas, joelhos dobrados','Pés no chão, braços ao lado','Contraia o glúteo e eleve o quadril','Segure 2s no topo','Desça sem encostar e repita'] },
     ]
   },
   { id:3, day:'QUI', full:'Quinta-feira', muscle:'Ombros & Core', color:'#a78bfa',
-    desc:'Estabilidade e força do centro. Pike push-up para ombros + prancha e abdominais.',
+    desc:'Estabilidade central e força de ombros. Pike push-up, prancha e abdominais.',
     exercises:[
-      { id:'pike-pushup', name:'Pike Push-Up', tag:'Ombros', tc:'#a78bfa', sets:3, reps:8, icon:'🔺',
-        wgerId: null,
-        desc:'Em posição de V invertido, desça a cabeça ao chão. O exercício de ombro mais eficaz sem equipamento.',
-        steps:['Comece em posição de flexão e eleve o quadril formando um V','Cabeça apontada para baixo, olhando para os pés','Dobre os cotovelos levando a cabeça em direção ao chão','Cotovelos abertos lateralmente, não fechados ao corpo','Empurre o chão e suba estendendo completamente os braços'] },
-      { id:'plank', name:'Prancha', tag:'Core', tc:'#34d399', sets:3, reps:1, icon:'🏋️',
-        wgerId: 105,
-        desc:'A rainha do core. Um único exercício que ativa abdômen, oblíquos, lombar e estabilizadores.',
-        steps:['Apoie cotovelos e antebraços no chão','Corpo em linha reta da cabeça ao calcanhar','Contraia o abdômen como se fosse levar o umbigo à coluna','Glúteo contraído, não deixe o quadril afundar nem subir','Segure o máximo de tempo (mínimo 20 segundos)'] },
-      { id:'bicycle-crunch', name:'Abdominal Bicicleta', tag:'Oblíquos', tc:'#34d399', sets:3, reps:15, icon:'🚲',
-        wgerId: 115,
-        desc:'Cotovelo encontra o joelho oposto. Ativa simultaneamente o reto abdominal e os oblíquos.',
-        steps:['Deite, mãos atrás da cabeça sem entrelaçar os dedos','Eleve ombros e pernas do chão','Leve o cotovelo direito em direção ao joelho esquerdo','Ao mesmo tempo estenda a perna direita','Alterne com controle; não use impulso do pescoço'] },
-      { id:'side-plank', name:'Prancha Lateral', tag:'Oblíquos', tc:'#a78bfa', sets:3, reps:1, icon:'➡️',
-        wgerId: null,
-        desc:'Lateral no chão, corpo em linha reta. Trabalha oblíquos e quadrado lombar isoladamente.',
-        steps:['Deite de lado, apoio no cotovelo e antebraço','Eleve o quadril até o corpo formar uma linha reta','Pé de cima apoiado sobre o de baixo','Contraia o core e não deixe o quadril cair','Segure o máximo; repita para o outro lado'] },
+      { id:'pike-pushup', name:'Pike Push-Up', tag:'Ombros', tc:'#a78bfa', sets:3, reps:8, icon:'🔺', img:null,
+        desc:'Em V invertido, desça a cabeça ao chão. Melhor exercício de ombro sem equipamento.',
+        steps:['Posição de flexão e eleve o quadril em V','Cabeça para baixo olhando os pés','Dobre os cotovelos descendo a cabeça','Cotovelos abertos lateralmente','Empurre e suba completamente'] },
+      { id:'plank', name:'Prancha', tag:'Core', tc:'#34d399', sets:3, reps:1, icon:'🏋️', img:'https://wger.de/media/exercise-images/105/Plank-1.png',
+        desc:'Abdômen, oblíquos, lombar e estabilizadores num só exercício.',
+        steps:['Apoie cotovelos e antebraços no chão','Corpo em linha reta da cabeça ao calcanhar','Contraia o abdômen e o glúteo','Não deixe o quadril afundar nem subir','Segure o máximo de tempo'] },
+      { id:'bicycle', name:'Abdominal Bicicleta', tag:'Oblíquos', tc:'#34d399', sets:3, reps:15, icon:'🚲', img:'https://wger.de/media/exercise-images/115/Bicycle-Crunch-1.png',
+        desc:'Cotovelo no joelho oposto. Ativa reto abdominal e oblíquos juntos.',
+        steps:['Deite, mãos atrás da cabeça sem travar','Eleve ombros e pernas','Leve cotovelo direito ao joelho esquerdo','Estenda a perna direita simultaneamente','Alterne com controle sem impulso'] },
+      { id:'side-plank', name:'Prancha Lateral', tag:'Oblíquos', tc:'#a78bfa', sets:3, reps:1, icon:'➡️', img:null,
+        desc:'Lateral no chão em linha reta. Oblíquos e quadrado lombar.',
+        steps:['Deite de lado, apoio no cotovelo','Eleve o quadril em linha reta','Pé de cima sobre o de baixo','Contraia o core','Segure e repita para o outro lado'] },
     ]
   },
   { id:4, day:'SEX', full:'Sexta-feira', muscle:'Full Body & Cardio', color:'#f87171',
     desc:'Encerra a semana com potência e cardio. Exercícios compostos de alto gasto calórico.',
     exercises:[
-      { id:'burpee', name:'Burpee', tag:'Full body', tc:'#f87171', sets:3, reps:8, icon:'💥',
-        wgerId: null,
-        desc:'O exercício mais completo da calistenia. Combina cardio, força e potência em um único movimento.',
-        steps:['De pé, agache e apoie as mãos no chão','Salte os dois pés para trás chegando à posição de flexão','Execute uma flexão (opcional para iniciantes)','Salte os pés de volta para perto das mãos','Salte para cima com os braços acima da cabeça; aterrisse suavemente'] },
-      { id:'mountain-climber', name:'Mountain Climber', tag:'Cardio + Core', tc:'#f87171', sets:3, reps:20, icon:'⛰️',
-        wgerId: null,
-        desc:'Em posição de flexão, joelhos ao peito em ritmo alternado. Cardio intenso sem sair do lugar.',
-        steps:['Posição de flexão com braços completamente estendidos','Puxe o joelho direito em direção ao peito rapidamente','Troque para o joelho esquerdo no mesmo ritmo','Mantenha o quadril baixo e o core contraído','Quanto mais rápido o ritmo, maior o efeito cardio'] },
-      { id:'jump-squat', name:'Jump Squat', tag:'Potência', tc:'#fb923c', sets:3, reps:10, icon:'🚀',
-        wgerId: null,
-        desc:'Agachamento com salto explosivo. Desenvolve potência nas pernas e eleva o cardio.',
-        steps:['Agache até as coxas ficarem paralelas ao chão','Carregue os braços para trás enquanto desce','Exploda para cima com força máxima nos dois pés','Aterrisse suavemente na ponta dos pés','Absorva o impacto dobrando os joelhos e repita'] },
-      { id:'pushup-rotation', name:'Flexão com Rotação', tag:'Full body', tc:'#f87171', sets:3, reps:8, icon:'🔄',
-        wgerId: null,
-        desc:'Flexão completa seguida de rotação lateral abrindo um braço ao céu. Core, ombros e peito.',
-        steps:['Comece em posição de flexão normal','Execute a flexão descendo até o peito quase tocar o chão','Ao subir, gire o tronco e estenda um braço apontando para o teto','Segure 1 segundo olhando para a mão levantada','Volte e alterne para o outro lado na próxima repetição'] },
+      { id:'burpee', name:'Burpee', tag:'Full body', tc:'#f87171', sets:3, reps:8, icon:'💥', img:null,
+        desc:'Combina cardio, força e potência num único movimento.',
+        steps:['De pé, agache e apoie as mãos','Salte os pés para trás em flexão','Execute uma flexão (opcional)','Salte os pés de volta às mãos','Salte para cima com braços acima; aterrisse suavemente'] },
+      { id:'mtn-climber', name:'Mountain Climber', tag:'Cardio + Core', tc:'#f87171', sets:3, reps:20, icon:'⛰️', img:null,
+        desc:'Em posição de flexão, joelhos ao peito alternados. Cardio intenso.',
+        steps:['Posição de flexão, braços estendidos','Puxe o joelho direito ao peito','Troque para o esquerdo no mesmo ritmo','Quadril baixo, core contraído','Quanto mais rápido, maior o cardio'] },
+      { id:'jump-squat', name:'Jump Squat', tag:'Potência', tc:'#fb923c', sets:3, reps:10, icon:'🚀', img:null,
+        desc:'Agachamento com salto explosivo. Potência nas pernas e cardio.',
+        steps:['Agache até coxas paralelas','Carregue os braços para trás','Exploda para cima com força máxima','Aterrisse suavemente na ponta dos pés','Absorva o impacto dobrando os joelhos'] },
+      { id:'pushup-rotation', name:'Flexão com Rotação', tag:'Full body', tc:'#f87171', sets:3, reps:8, icon:'🔄', img:null,
+        desc:'Flexão + rotação abrindo um braço ao céu. Core, ombros e peito.',
+        steps:['Posição de flexão','Execute a flexão','Ao subir, gire e estenda um braço ao teto','Segure 1s olhando para a mão','Volte e alterne o lado'] },
     ]
   },
 ];
 
-// wger image IDs (exercise → image URL from wger.de)
-const WGER_IMAGES = {
-  22: 'https://wger.de/media/exercise-images/22/Push-up-1.png',     // push-up
-  58: 'https://wger.de/media/exercise-images/58/Superman-1.png',    // superman
-  60: 'https://wger.de/media/exercise-images/60/Back-Extension-1.png',
-  152:'https://wger.de/media/exercise-images/152/Squats-1.png',
-  154:'https://wger.de/media/exercise-images/154/Lunge-1.png',
-  105:'https://wger.de/media/exercise-images/105/Plank-1.png',
-  115:'https://wger.de/media/exercise-images/115/Bicycle-Crunch-1.png',
-};
-
-// ══════════════════════════════════════════════
-// STATE
-// ══════════════════════════════════════════════
+// ── STATE ─────────────────────────────────────────────────────
 let navStack = ['home'];
-let activeTab = 'home';
 let currentDayIdx = 0;
 let currentExIdx = 0;
 let cloudHistory = [];
-let doneSets = {};   // key: `${dayIdx}_${exIdx}` → bool
-let setData = {};    // key: `${dayIdx}_${exIdx}` → [{reps, done}]
+let doneSets = {};
+let setData = {};
 
-// ══════════════════════════════════════════════
-// NAVIGATION
-// ══════════════════════════════════════════════
+// ── NAV ───────────────────────────────────────────────────────
 function showScreen(id, push=true) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const s = document.getElementById('screen-' + id);
-  s.classList.add('active');
-  if(push && navStack[navStack.length-1] !== id) navStack.push(id);
-
-  // Show/hide bottom tabs
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  if(push && navStack[navStack.length-1]!==id) navStack.push(id);
   const hideTabs = ['day','exercise'].includes(id);
-  document.getElementById('bottom-tabs').style.display = hideTabs ? 'none' : 'flex';
-
-  // Update tab active state
-  ['home','program','history'].forEach(t => {
-    document.getElementById('tab-'+t)?.classList.toggle('active', t===id);
+  document.getElementById('bottom-tabs').style.display = hideTabs?'none':'flex';
+  ['home','program','history'].forEach(t=>{
+    document.getElementById('tab-'+t)?.classList.toggle('active',t===id);
   });
 }
 
 function navigateTo(tab) {
-  activeTab = tab;
-  navStack = [tab];
-  if(tab === 'history') loadHistory();
-  if(tab === 'program') renderProgram();
-  showScreen(tab, false);
+  navStack=[tab];
+  if(tab==='history') loadHistory();
+  if(tab==='program') renderProgram();
+  showScreen(tab,false);
 }
 
 function goBack() {
   navStack.pop();
-  const prev = navStack[navStack.length-1] || 'home';
-  showScreen(prev, false);
-  if(prev === 'day') updateDayProgress();
+  const prev=navStack[navStack.length-1]||'home';
+  showScreen(prev,false);
+  if(prev==='day'){ renderExList(); updateDayProg(); }
 }
 
-// ══════════════════════════════════════════════
-// HELPERS
-// ══════════════════════════════════════════════
-function getTodayIdx() {
-  const d = new Date().getDay();
-  return (d===0||d===6) ? -1 : d-1;
-}
-function todayKey() { return new Date().toISOString().slice(0,10); }
-function getDayName() {
-  return new Date().toLocaleDateString('pt-BR',{weekday:'long'}).replace(/^\w/,c=>c.toUpperCase());
-}
-function getExKey(di,ei) { return `${di}_${ei}`; }
-function getExSets(di,ei) {
-  const k = getExKey(di,ei);
-  if(!setData[k]) {
-    const ex = PROGRAM[di].exercises[ei];
-    setData[k] = Array.from({length:ex.sets}, () => ({reps: ex.reps, done:false}));
-  }
+// ── HELPERS ───────────────────────────────────────────────────
+function getTodayIdx(){ const d=new Date().getDay(); return(d===0||d===6)?-1:d-1; }
+function todayKey(){ return new Date().toISOString().slice(0,10); }
+function getKey(di,ei){ return `${di}_${ei}`; }
+function getSets(di,ei){
+  const k=getKey(di,ei);
+  if(!setData[k]){ const ex=PROGRAM[di].exercises[ei]; setData[k]=Array.from({length:ex.sets},()=>({reps:ex.reps,done:false})); }
   return setData[k];
 }
-function isExDone(di,ei) { return doneSets[getExKey(di,ei)]||false; }
-function getImage(ex) {
-  if(ex.wgerId && WGER_IMAGES[ex.wgerId]) return WGER_IMAGES[ex.wgerId];
-  return null;
-}
+function isDone(di,ei){ return doneSets[getKey(di,ei)]||false; }
 
-// ══════════════════════════════════════════════
-// HOME SCREEN
-// ══════════════════════════════════════════════
-function renderHome() {
-  const ti = getTodayIdx();
-  if(ti >= 0) {
-    const day = PROGRAM[ti];
-    document.getElementById('today-day-name').textContent = day.full;
-    document.getElementById('today-muscle').textContent = day.muscle;
-    document.getElementById('today-excount').innerHTML = `
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/></svg>
-      ${day.exercises.length} exercícios`;
-    document.getElementById('today-card').style.cursor = 'pointer';
+// ── HOME ──────────────────────────────────────────────────────
+function renderHome(){
+  const ti=getTodayIdx();
+  const h=new Date().getHours();
+  document.getElementById('greeting').textContent = h<12?'Bom dia 👋':h<18?'Boa tarde 👋':'Boa noite 👋';
+
+  if(ti>=0){
+    const day=PROGRAM[ti];
+    document.getElementById('today-day-name').textContent=day.full;
+    document.getElementById('today-muscle').textContent=day.muscle;
+    document.getElementById('today-btn').style.display='inline-flex';
   } else {
-    document.getElementById('today-day-name').textContent = 'Fim de semana';
-    document.getElementById('today-muscle').textContent = 'Dia de descanso 🌿';
-    document.getElementById('today-excount').textContent = 'Você merece recuperar!';
-    document.querySelector('.today-btn').style.display = 'none';
+    document.getElementById('today-day-name').textContent='Fim de semana';
+    document.getElementById('today-muscle').textContent='Dia de descanso 🌿';
+    document.getElementById('today-btn').style.display='none';
   }
 
-  // WEEK STRIP
-  const strip = document.getElementById('week-strip');
-  strip.innerHTML = '';
-  const days = ['DOM','SEG','TER','QUA','QUI','SEX','SAB'];
-  const today = new Date().getDay();
-  days.forEach((d,i) => {
-    const isRest = i===0||i===6;
-    const progIdx = isRest ? -1 : i-1;
-    const isToday = i===today;
-    const chip = document.createElement('div');
-    chip.className = 'day-chip' + (isToday?' today':'') + (isRest?' rest':'');
-    chip.innerHTML = `<div class="day-chip-name">${d}</div>
-      <div class="wdot day-chip-dot" style="background:${isRest?'#55545f':(PROGRAM[progIdx]?.color||'#55545f')}"></div>`;
-    if(!isRest) chip.onclick = () => openDay(progIdx);
+  // week strip
+  const strip=document.getElementById('week-strip');
+  strip.innerHTML='';
+  const names=['DOM','SEG','TER','QUA','QUI','SEX','SAB'];
+  const today=new Date().getDay();
+  names.forEach((n,i)=>{
+    const isRest=i===0||i===6;
+    const pi=isRest?-1:i-1;
+    const chip=document.createElement('div');
+    chip.className='day-chip'+(i===today?' today':'')+(isRest?' rest':'');
+    chip.innerHTML=`<div class="day-chip-name">${n}</div><div class="day-chip-dot" style="background:${isRest?'#55545f':(PROGRAM[pi]?.color||'#55545f')}"></div>`;
+    if(!isRest) chip.onclick=()=>openDay(pi);
     strip.appendChild(chip);
   });
 
-  // STATS
-  const sessions = cloudHistory.length;
-  const totalReps = cloudHistory.reduce((a,r)=>a+(r.totalReps||0),0);
-  document.getElementById('stat-sessions').textContent = sessions;
-  document.getElementById('stat-reps').textContent = totalReps > 999 ? (totalReps/1000).toFixed(1)+'k' : totalReps;
-
-  // streak (naive: count consecutive days from today backwards)
-  let streak = 0;
-  const dates = new Set(cloudHistory.map(r=>r.date));
-  for(let i=0;i<30;i++){
-    const d = new Date(); d.setDate(d.getDate()-i);
-    const k = d.toISOString().slice(0,10);
-    if(dates.has(k)) streak++; else break;
+  // stats
+  const sessions=cloudHistory.length;
+  const totalReps=cloudHistory.reduce((a,r)=>a+(r.total_reps||0),0);
+  document.getElementById('stat-sessions').textContent=sessions;
+  document.getElementById('stat-reps').textContent=totalReps>999?(totalReps/1000).toFixed(1)+'k':totalReps;
+  const dates=new Set(cloudHistory.map(r=>r.date));
+  let streak=0;
+  for(let i=0;i<60;i++){
+    const d=new Date();d.setDate(d.getDate()-i);
+    if(dates.has(d.toISOString().slice(0,10)))streak++;else break;
   }
-  document.getElementById('stat-streak').textContent = streak;
+  document.getElementById('stat-streak').textContent=streak;
 }
 
-function openDayFromHome() {
-  const ti = getTodayIdx();
-  if(ti >= 0) openDay(ti);
-}
+function openDayFromHome(){ const ti=getTodayIdx(); if(ti>=0)openDay(ti); }
 
-// ══════════════════════════════════════════════
-// DAY SCREEN
-// ══════════════════════════════════════════════
-function openDay(dayIdx) {
-  currentDayIdx = dayIdx;
-  const day = PROGRAM[dayIdx];
-  document.getElementById('day-screen-title').textContent = day.full;
-  document.getElementById('day-screen-sub').textContent = day.muscle;
-  document.getElementById('day-hero-muscle').textContent = day.muscle;
-  document.getElementById('day-hero-desc').textContent = day.desc;
+// ── DAY ───────────────────────────────────────────────────────
+function openDay(di){
+  currentDayIdx=di;
+  const day=PROGRAM[di];
+  document.getElementById('day-title').textContent=day.full;
+  document.getElementById('day-sub').textContent=day.muscle;
+  document.getElementById('day-muscle').textContent=day.muscle;
+  document.getElementById('day-desc').textContent=day.desc;
   renderExList();
-  updateDayProgress();
+  updateDayProg();
+  resetSaveBtn();
   showScreen('day');
 }
 
-function renderExList() {
-  const day = PROGRAM[currentDayIdx];
-  const list = document.getElementById('ex-list');
-  list.innerHTML = day.exercises.map((ex,ei) => {
-    const done = isExDone(currentDayIdx, ei);
-    const img = getImage(ex);
-    const thumbHTML = img
-      ? `<img src="${img}" onerror="this.parentElement.innerHTML='<div class=ex-thumb-icon>${ex.icon}</div>'" />`
-      : `<div class="ex-thumb-icon">${ex.icon}</div>`;
+function renderExList(){
+  const day=PROGRAM[currentDayIdx];
+  document.getElementById('ex-list').innerHTML=day.exercises.map((ex,ei)=>{
+    const done=isDone(currentDayIdx,ei);
+    const thumb=ex.img
+      ?`<img src="${ex.img}" onerror="this.parentElement.innerHTML='<div class=ex-thumb-icon>${ex.icon}</div>'" />`
+      :`<div class="ex-thumb-icon">${ex.icon}</div>`;
     return `<div class="ex-row ${done?'done':''}" onclick="openExercise(${ei})">
-      <div class="ex-thumb">${thumbHTML}</div>
+      <div class="ex-thumb">${thumb}</div>
       <div class="ex-info">
         <div class="ex-name">${ex.name}</div>
         <div class="ex-meta">${ex.sets} séries · ${ex.reps} ${ex.reps===1?'seg':'reps'}</div>
       </div>
       <span class="ex-tag-pill" style="background:${ex.tc}22;color:${ex.tc}">${ex.tag}</span>
       ${done
-        ? `<svg class="ex-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="rgba(52,211,153,0.15)"/><path d="M5.5 9l2.5 2.5 4.5-4.5" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
-        : `<svg class="ex-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4l5 5-5 5" stroke="#55545f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+        ?`<svg class="ex-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="rgba(52,211,153,0.15)"/><path d="M6 10l3 3 5-5" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+        :`<svg class="ex-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4l5 5-5 5" stroke="#55545f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
       }
     </div>`;
   }).join('');
 }
 
-function updateDayProgress() {
-  const day = PROGRAM[currentDayIdx];
-  const total = day.exercises.length;
-  const done = day.exercises.filter((_,ei) => isExDone(currentDayIdx,ei)).length;
-  document.getElementById('day-progress-label').textContent = `${done} / ${total}`;
-  document.getElementById('day-progress-fill').style.width = `${(done/total)*100}%`;
+function updateDayProg(){
+  const day=PROGRAM[currentDayIdx];
+  const total=day.exercises.length;
+  const done=day.exercises.filter((_,ei)=>isDone(currentDayIdx,ei)).length;
+  document.getElementById('day-prog-label').textContent=`${done} / ${total}`;
+  document.getElementById('day-prog-fill').style.width=`${(done/total)*100}%`;
 }
 
-// ══════════════════════════════════════════════
-// EXERCISE DETAIL SCREEN
-// ══════════════════════════════════════════════
-function openExercise(exIdx) {
-  currentExIdx = exIdx;
-  const ex = PROGRAM[currentDayIdx].exercises[exIdx];
-  document.getElementById('ex-screen-title').textContent = ex.name;
-  document.getElementById('ex-detail-tag').textContent = ex.tag;
-  document.getElementById('ex-detail-tag').style.color = ex.tc;
-  document.getElementById('ex-detail-name').textContent = ex.name;
-  document.getElementById('ex-detail-desc').textContent = ex.desc;
-
-  // Image
-  const wrap = document.getElementById('ex-image-wrap');
-  const img = getImage(ex);
-  if(img) {
-    wrap.innerHTML = `<img src="${img}" alt="${ex.name}" onerror="this.parentElement.innerHTML='<div class=big-icon>${ex.icon}</div>'" />`;
-  } else {
-    wrap.innerHTML = `<div class="big-icon">${ex.icon}</div>`;
-  }
-
-  // Steps
-  document.getElementById('ex-steps').innerHTML = ex.steps.map((s,i) =>
+// ── EXERCISE ──────────────────────────────────────────────────
+function openExercise(ei){
+  currentExIdx=ei;
+  const ex=PROGRAM[currentDayIdx].exercises[ei];
+  document.getElementById('ex-title').textContent=ex.name;
+  document.getElementById('ex-dtag').textContent=ex.tag;
+  document.getElementById('ex-dtag').style.color=ex.tc;
+  document.getElementById('ex-dname').textContent=ex.name;
+  document.getElementById('ex-ddesc').textContent=ex.desc;
+  const wrap=document.getElementById('ex-img-wrap');
+  wrap.innerHTML=ex.img
+    ?`<img src="${ex.img}" alt="${ex.name}" onerror="this.parentElement.innerHTML='<div class=big-icon>${ex.icon}</div>'" />`
+    :`<div class="big-icon">${ex.icon}</div>`;
+  document.getElementById('ex-steps').innerHTML=ex.steps.map((s,i)=>
     `<div class="step-item"><div class="step-num">${i+1}</div><div class="step-txt">${s}</div></div>`
   ).join('');
-
-  renderTrackerSets();
-  updateMarkDoneBtn();
+  renderSets();
+  updateMarkBtn();
   showScreen('exercise');
 }
 
-function renderTrackerSets() {
-  const di = currentDayIdx, ei = currentExIdx;
-  const sets = getExSets(di, ei);
-  const ex = PROGRAM[di].exercises[ei];
-  const container = document.getElementById('tracker-sets');
-  container.innerHTML = sets.map((s,si) => `
+function renderSets(){
+  const di=currentDayIdx,ei=currentExIdx;
+  const sets=getSets(di,ei);
+  const ex=PROGRAM[di].exercises[ei];
+  document.getElementById('tracker-sets').innerHTML=sets.map((s,si)=>`
     <div class="set-row ${s.done?'done-set':''}" id="srow-${si}">
-      <div class="set-num">Série ${si+1}</div>
+      <div class="set-num-lbl">Série ${si+1}</div>
       <div class="set-input-wrap">
-        <input class="set-input" type="number" min="1" max="999" value="${s.reps}"
-          onchange="updateSetReps(${si},this.value)" />
+        <input class="set-input" type="number" min="1" max="999" value="${s.reps}" onchange="updReps(${si},this.value)" />
         <span class="set-unit">${ex.reps===1?'seg':'reps'}</span>
       </div>
-      <button class="set-check ${s.done?'checked':''}" onclick="toggleSet(${si})">
+      <button class="set-check ${s.done?'checked':''}" onclick="togSet(${si})">
         <svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 
-function updateSetReps(si, val) {
-  const sets = getExSets(currentDayIdx, currentExIdx);
-  sets[si].reps = parseInt(val)||1;
+function updReps(si,v){ getSets(currentDayIdx,currentExIdx)[si].reps=parseInt(v)||1; }
+
+function togSet(si){
+  const sets=getSets(currentDayIdx,currentExIdx);
+  sets[si].done=!sets[si].done;
+  if(sets.every(s=>s.done)) doneSets[getKey(currentDayIdx,currentExIdx)]=true;
+  renderSets(); updateMarkBtn();
 }
 
-function toggleSet(si) {
-  const sets = getExSets(currentDayIdx, currentExIdx);
-  sets[si].done = !sets[si].done;
+function addSet(){
+  const di=currentDayIdx,ei=currentExIdx;
+  getSets(di,ei).push({reps:PROGRAM[di].exercises[ei].reps,done:false});
+  renderSets();
+}
 
-  // auto-mark ex done if all sets done
-  if(sets.every(s=>s.done)) {
-    doneSets[getExKey(currentDayIdx,currentExIdx)] = true;
+function toggleExDone(){
+  const k=getKey(currentDayIdx,currentExIdx);
+  doneSets[k]=!doneSets[k];
+  updateMarkBtn();
+}
+function updateMarkBtn(){
+  const done=isDone(currentDayIdx,currentExIdx);
+  const btn=document.getElementById('mark-done-btn');
+  btn.textContent=done?'Desmarcar':'Marcar como feito ✓';
+  btn.className='mark-done-btn'+(done?' undone':'');
+}
+
+// ── SAVE SESSION ──────────────────────────────────────────────
+function resetSaveBtn(){
+  const btn=document.getElementById('save-session-btn');
+  btn.disabled=false; btn.classList.remove('saved');
+  btn.innerHTML=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8v5a1 1 0 01-1 1H4a1 1 0 01-1-1V8M8 1v8M5 4l3-3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Salvar sessão`;
+}
+
+async function saveSession(){
+  const btn=document.getElementById('save-session-btn');
+  btn.disabled=true; btn.innerHTML='Salvando...';
+  const day=PROGRAM[currentDayIdx];
+  let totalReps=0,totalSets=0;
+  day.exercises.forEach((_,ei)=>{
+    getSets(currentDayIdx,ei).forEach(s=>{ totalReps+=s.reps||0; totalSets++; });
+  });
+  const record={ user_id:USER_ID, day:day.day, full_day:day.full, muscle:day.muscle, date:todayKey(), total_reps:totalReps, total_sets:totalSets, color:day.color };
+  const {error}=await sb.from('sessions').insert(record);
+  if(!error){
+    cloudHistory.unshift(record);
+    btn.classList.add('saved');
+    btn.innerHTML='✓ Sessão salva!';
+    renderHome();
+  } else {
+    btn.disabled=false;
+    btn.innerHTML='Erro — tente novamente';
+    console.error(error);
   }
-  renderTrackerSets();
-  updateMarkDoneBtn();
 }
 
-function addSet() {
-  const di=currentDayIdx, ei=currentExIdx;
-  const sets = getExSets(di,ei);
-  sets.push({reps: PROGRAM[di].exercises[ei].reps, done:false});
-  renderTrackerSets();
-}
-
-function toggleExDone() {
-  const k = getExKey(currentDayIdx,currentExIdx);
-  doneSets[k] = !doneSets[k];
-  updateMarkDoneBtn();
-  renderExList();
-  updateDayProgress();
-}
-
-function updateMarkDoneBtn() {
-  const btn = document.getElementById('mark-done-btn');
-  const done = isExDone(currentDayIdx, currentExIdx);
-  btn.textContent = done ? 'Desmarcar' : 'Marcar como feito ✓';
-  btn.className = 'mark-done-btn' + (done?' undone':'');
-}
-
-// ══════════════════════════════════════════════
-// PROGRAM SCREEN
-// ══════════════════════════════════════════════
-function renderProgram() {
-  const scroll = document.getElementById('program-scroll');
-  scroll.innerHTML = PROGRAM.map((day,di) => `
+// ── PROGRAM ───────────────────────────────────────────────────
+function renderProgram(){
+  document.getElementById('program-scroll').innerHTML=PROGRAM.map((day,di)=>`
     <div style="border-bottom:1px solid var(--border)">
-      <div style="padding:1rem 1.25rem;background:var(--surface);display:flex;align-items:center;gap:10px;cursor:pointer" onclick="toggleProgramDay(${di})">
+      <div style="padding:1rem 1.25rem;background:var(--surface);display:flex;align-items:center;gap:10px;cursor:pointer" onclick="toggleDay(${di})">
         <div style="width:8px;height:8px;border-radius:50%;background:${day.color};flex-shrink:0"></div>
         <div style="flex:1">
           <div style="font-weight:600;font-size:14px">${day.full}</div>
           <div style="font-size:12px;color:var(--text2)">${day.muscle} · ${day.exercises.length} exercícios</div>
         </div>
-        <svg id="chevron-${di}" width="18" height="18" viewBox="0 0 18 18" fill="none" style="transition:transform .2s;color:var(--text3)"><path d="M5 7l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg id="chev-${di}" width="18" height="18" viewBox="0 0 18 18" fill="none" style="transition:transform .2s;color:var(--text3)"><path d="M5 7l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <div id="prog-day-${di}" style="display:none">
-        ${day.exercises.map((ex,ei) => {
-          const img = getImage(ex);
-          const thumbHTML = img
-            ? `<img src="${img}" style="width:44px;height:44px;border-radius:8px;object-fit:cover" onerror="this.outerHTML='<div style=\\'width:44px;height:44px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:20px\\'>${ex.icon}</div>'" />`
-            : `<div style="width:44px;height:44px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:20px">${ex.icon}</div>`;
-          return `<div style="display:flex;align-items:center;gap:12px;padding:12px 1.25rem;border-top:1px solid var(--border)">
-            ${thumbHTML}
+      <div id="pd-${di}" style="display:none">
+        ${day.exercises.map(ex=>`
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 1.25rem;border-top:1px solid var(--border);background:var(--bg)">
+            <div style="width:44px;height:44px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
+              ${ex.img?`<img src="${ex.img}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML='<span style=\\'font-size:20px\\'>${ex.icon}</span>'" />`:`<span style="font-size:20px">${ex.icon}</span>`}
+            </div>
             <div style="flex:1">
               <div style="font-size:14px;font-weight:500">${ex.name}</div>
               <div style="font-size:12px;color:var(--text2)">${ex.sets} séries · ${ex.reps} ${ex.reps===1?'seg':'reps'}</div>
             </div>
-            <span style="font-size:10px;font-weight:600;letter-spacing:.08em;padding:2px 8px;border-radius:4px;background:${ex.tc}22;color:${ex.tc}">${ex.tag}</span>
-          </div>`;
-        }).join('')}
+            <span style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;background:${ex.tc}22;color:${ex.tc}">${ex.tag}</span>
+          </div>`).join('')}
+        <div onclick="openDay(${di})" style="padding:12px 1.25rem;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:var(--accent);font-size:13px;font-weight:600;border-top:1px solid var(--border)">
+          Iniciar treino →
+        </div>
       </div>
-    </div>
-  `).join('') + `
-    <div style="opacity:0.4;padding:1rem 1.25rem;border-bottom:1px solid var(--border)">
+    </div>`).join('')+`
+    <div style="opacity:.4;padding:1rem 1.25rem;border-bottom:1px solid var(--border)">
       <div style="font-weight:600;font-size:14px">Sábado & Domingo</div>
       <div style="font-size:12px;color:var(--text2)">Descanso — recuperação muscular</div>
     </div>`;
 }
 
-function toggleProgramDay(di) {
-  const panel = document.getElementById(`prog-day-${di}`);
-  const chevron = document.getElementById(`chevron-${di}`);
-  const open = panel.style.display !== 'none';
-  panel.style.display = open ? 'none' : 'block';
-  chevron.style.transform = open ? '' : 'rotate(180deg)';
+function toggleDay(di){
+  const p=document.getElementById(`pd-${di}`);
+  const c=document.getElementById(`chev-${di}`);
+  const open=p.style.display!=='none';
+  p.style.display=open?'none':'block';
+  c.style.transform=open?'':'rotate(180deg)';
 }
 
-// ══════════════════════════════════════════════
-// HISTORY & CLOUD
-// ══════════════════════════════════════════════
-function setCloud(state, txt) {
-  document.getElementById('cdot').className = 'cdot ' + state;
-  document.getElementById('ctxt').textContent = txt;
+// ── HISTORY ───────────────────────────────────────────────────
+function setCloud(state,txt){
+  document.getElementById('cdot').className='cdot '+state;
+  document.getElementById('ctxt').textContent=txt;
 }
 
-async function cGet(k) {
-  try { const r = await window.storage.get(k); return r ? JSON.parse(r.value) : null; }
-  catch { return null; }
-}
-async function cSet(k,v) {
-  try { await window.storage.set(k,JSON.stringify(v)); return true; }
-  catch { return false; }
-}
-
-async function loadHistory() {
+async function loadHistory(){
   setCloud('busy','carregando...');
-  const data = await cGet('calbody2:history');
-  cloudHistory = data || [];
-  setCloud('ok','nuvem ✓');
+  const {data,error}=await sb.from('sessions').select('*').eq('user_id',USER_ID).order('created_at',{ascending:false}).limit(50);
+  if(error){ setCloud('err','erro'); return; }
+  cloudHistory=data||[];
+  setCloud('ok','sincronizado ✓');
   renderHistoryScreen();
   renderHome();
 }
 
-function renderHistoryScreen() {
-  const sec = document.getElementById('hist-section');
-  if(!cloudHistory.length) {
-    sec.innerHTML = '<div class="hist-empty">Nenhuma sessão ainda.<br>Complete seu primeiro treino<br>e salve aqui!</div>';
+function renderHistoryScreen(){
+  const sec=document.getElementById('hist-section');
+  if(!cloudHistory.length){
+    sec.innerHTML='<div class="hist-empty">Nenhuma sessão ainda.<br><br>Complete seu primeiro treino<br>e salve para aparecer aqui!</div>';
     return;
   }
-  // group by date
-  const groups = {};
-  cloudHistory.forEach(r => {
-    if(!groups[r.date]) groups[r.date] = [];
-    groups[r.date].push(r);
-  });
-  sec.innerHTML = Object.entries(groups).map(([date, recs]) => `
+  const groups={};
+  cloudHistory.forEach(r=>{ if(!groups[r.date])groups[r.date]=[]; groups[r.date].push(r); });
+  sec.innerHTML=Object.entries(groups).map(([date,recs])=>`
     <div class="hist-day-group">
       <div class="hist-date-label">${date}</div>
-      ${recs.map(r => `
+      ${recs.map(r=>`
         <div class="hist-item">
-          <div>
-            <div class="hist-name">${r.full}</div>
-            <div class="hist-detail">${r.muscle} · ${r.totalSets} séries</div>
-          </div>
-          <div>
-            <div class="hist-reps" style="color:${r.color||'var(--accent)'}">${r.totalReps}</div>
-            <div class="hist-reps-lbl">reps</div>
-          </div>
+          <div><div class="hist-name">${r.full_day}</div><div class="hist-detail">${r.muscle} · ${r.total_sets} séries</div></div>
+          <div><div class="hist-reps" style="color:${r.color||'var(--accent)'}">${r.total_reps}</div><div class="hist-reps-lbl">reps</div></div>
         </div>`).join('')}
     </div>`).join('');
 }
 
-async function saveSession() {
-  const day = PROGRAM[currentDayIdx];
-  let totalReps = 0, totalSets = 0;
-  day.exercises.forEach((_,ei) => {
-    const sets = getExSets(currentDayIdx,ei);
-    sets.forEach(s => { totalReps += s.reps||0; totalSets++; });
-  });
-  const record = { id:Date.now(), day:day.day, full:day.full, muscle:day.muscle, date:todayKey(), totalReps, totalSets, color:day.color };
-  cloudHistory.unshift(record);
-  const ok = await cSet('calbody2:history', cloudHistory);
-  setCloud(ok?'ok':'err', ok?'salvo ✓':'erro!');
+// ── INIT ─────────────────────────────────────────────────────
+async function init(){
   renderHome();
-}
-
-// ══════════════════════════════════════════════
-// INIT
-// ══════════════════════════════════════════════
-async function init() {
   await loadHistory();
-  renderHome();
-
-  // greeting by time
-  const h = new Date().getHours();
-  const greet = h<12 ? 'Bom dia 👋' : h<18 ? 'Boa tarde 👋' : 'Boa noite 👋';
-  document.querySelector('.greeting').textContent = greet;
 }
 init();
 </script>
